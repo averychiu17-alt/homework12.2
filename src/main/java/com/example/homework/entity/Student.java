@@ -1,4 +1,4 @@
-package com.example.homework;
+package com.example.homework.entity;
 
 import jakarta.persistence.*;
 
@@ -18,19 +18,19 @@ public class Student {
     @JoinColumn(name = "teacher_id", insertable = false, updatable = false)
     private Teacher teacher;
 
-    protected Student() {}
+    public Student() {}
 
-    Long getId() { return id; }
-    String getName() { return name; }
-    String getAddress() { return address; }
-    Long getTeacherId() { return teacherId; }
+    public Long getId() { return id; }
+    public String getName() { return name; }
+    public String getAddress() { return address; }
+    public Long getTeacherId() { return teacherId; }
 
-    void updateProfile(String name, String address) {
+    public void updateProfile(String name, String address) {
         this.name = name;
         this.address = address;
     }
 
-    void assignTeacher(Teacher teacher) {
+    public void assignTeacher(Teacher teacher) {
         this.teacher = teacher;
         this.teacherId = teacher == null ? null : teacher.getId();
     }

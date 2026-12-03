@@ -1,7 +1,8 @@
-package com.example.homework;
+package com.example.homework.controller;
 
-import com.example.homework.ApiModels.Signup;
-import com.example.homework.ApiModels.StudentView;
+import com.example.homework.service.SignupService;
+import com.example.homework.dto.ApiModels.Signup;
+import com.example.homework.dto.ApiModels.StudentView;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;

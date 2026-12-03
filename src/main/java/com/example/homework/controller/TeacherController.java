@@ -1,7 +1,8 @@
-package com.example.homework;
+package com.example.homework.controller;
 
-import com.example.homework.ApiModels.Profile;
-import com.example.homework.ApiModels.TeacherView;
+import com.example.homework.service.TeacherService;
+import com.example.homework.dto.ApiModels.Profile;
+import com.example.homework.dto.ApiModels.TeacherView;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.http.HttpStatus;

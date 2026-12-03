@@ -1,7 +1,9 @@
-package com.example.homework;
+package com.example.homework.service;
 
-import com.example.homework.ApiModels.Profile;
-import com.example.homework.ApiModels.StudentView;
+import com.example.homework.entity.Student;
+import com.example.homework.repository.StudentRepository;
+import com.example.homework.dto.ApiModels.Profile;
+import com.example.homework.dto.ApiModels.StudentView;
 import java.util.List;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;

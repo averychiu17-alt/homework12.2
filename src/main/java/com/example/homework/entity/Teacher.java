@@ -1,4 +1,4 @@
-package com.example.homework;
+package com.example.homework.entity;
 
 import jakarta.persistence.*;
 import java.util.HashSet;
@@ -16,14 +16,14 @@ public class Teacher {
     @OneToMany(mappedBy = "teacher")
     private Set<Student> students = new HashSet<>();
 
-    protected Teacher() {}
+    public Teacher() {}
 
-    Long getId() { return id; }
-    String getName() { return name; }
-    String getAddress() { return address; }
-    Set<Student> getStudents() { return students; }
+    public Long getId() { return id; }
+    public String getName() { return name; }
+    public String getAddress() { return address; }
+    public Set<Student> getStudents() { return students; }
 
-    void updateProfile(String name, String address) {
+    public void updateProfile(String name, String address) {
         this.name = name;
         this.address = address;
     }

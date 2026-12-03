@@ -1,7 +1,7 @@
-package com.example.homework;
+package com.example.homework.service;
 
-import com.example.homework.ApiModels.Signup;
-import com.example.homework.ApiModels.StudentView;
+import com.example.homework.dto.ApiModels.Signup;
+import com.example.homework.dto.ApiModels.StudentView;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
