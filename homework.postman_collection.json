@@ -1,0 +1,583 @@
+{
+  "info": {
+    "name": "homework12.2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create teacher A",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/teachers",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Teacher A\", \"address\": \"Test address\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) {",
+              "    const data = pm.response.json();",
+              "    pm.collectionVariables.set(\"teacherA\", data.id);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create teacher B",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/teachers",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Teacher B\", \"address\": \"Test address\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) {",
+              "    const data = pm.response.json();",
+              "    pm.collectionVariables.set(\"teacherB\", data.id);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create student",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/students",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Student\", \"address\": \"Test address\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) {",
+              "    const data = pm.response.json();",
+              "    pm.collectionVariables.set(\"studentId\", data.id);",
+              "    pm.test(\"Assigned teacher\", () => pm.expect(data.teacherId).to.equal(null));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List teachers",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/teachers"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"Teacher A listed\", () => pm.expect(data.some(teacher => teacher.id === Number(pm.collectionVariables.get(\"teacherA\")))).to.be.true);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List students",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"Student listed\", () => pm.expect(data.some(student => student.id === Number(pm.collectionVariables.get(\"studentId\")))).to.be.true);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update student",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/students/{{studentId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Updated student\", \"address\": \"Test address\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"Name updated\", () => pm.expect(data.name).to.equal(\"Updated student\"));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update teacher A",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/teachers/{{teacherA}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Updated teacher A\", \"address\": \"Test address\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"Name updated\", () => pm.expect(data.name).to.equal(\"Updated teacher A\"));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sign up with teacher A",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/signups",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentId\": {{studentId}}, \"teacherId\": {{teacherA}}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"Assigned teacher\", () => pm.expect(data.teacherId).to.equal(Number(pm.collectionVariables.get(\"teacherA\"))));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify teacher A has the student",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/teachers/{{teacherA}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"Student membership\", () => pm.expect(data.students.some(student => student.id === Number(pm.collectionVariables.get(\"studentId\")))).to.equal(true));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject a second teacher through signup",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/signups",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentId\": {{studentId}}, \"teacherId\": {{teacherB}}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Switch to teacher B",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/signups",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentId\": {{studentId}}, \"teacherId\": {{teacherB}}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"Assigned teacher\", () => pm.expect(data.teacherId).to.equal(Number(pm.collectionVariables.get(\"teacherB\"))));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify teacher A no longer has the student",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/teachers/{{teacherA}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"Student membership\", () => pm.expect(data.students.some(student => student.id === Number(pm.collectionVariables.get(\"studentId\")))).to.equal(false));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify teacher B has the student",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/teachers/{{teacherB}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"Student membership\", () => pm.expect(data.students.some(student => student.id === Number(pm.collectionVariables.get(\"studentId\")))).to.equal(true));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cancel signup",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/signups/{{studentId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify student is still present and unassigned",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students/{{studentId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"Assigned teacher\", () => pm.expect(data.teacherId).to.equal(null));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify teacher B no longer has the student",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/teachers/{{teacherB}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"Student membership\", () => pm.expect(data.students.some(student => student.id === Number(pm.collectionVariables.get(\"studentId\")))).to.equal(false));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sign up again with teacher B",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/signups",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentId\": {{studentId}}, \"teacherId\": {{teacherB}}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"Assigned teacher\", () => pm.expect(data.teacherId).to.equal(Number(pm.collectionVariables.get(\"teacherB\"))));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete assigned teacher B",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/teachers/{{teacherB}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify deleting teacher B cleared the signup",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students/{{studentId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "    pm.test(\"Assigned teacher\", () => pm.expect(data.teacherId).to.equal(null));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete student",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/students/{{studentId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify student deletion",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students/{{studentId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete teacher A",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/teachers/{{teacherA}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify teacher deletion",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/teachers/{{teacherA}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
